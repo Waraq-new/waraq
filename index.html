@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Smart Designs — الأسعار والخدمات</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@200;300;400;600;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root {
+  --bg:       #080706;
+  --bg2:      #0f0e0b;
+  --bg3:      #151310;
+  --gold:     #c9a96e;
+  --gold2:    #e8d4a0;
+  --gold3:    #8a6830;
+  --gold4:    #f5ebb8;
+  --white:    #f5f0e8;
+  --muted:    #6b6050;
+  --border:   #2a2318;
+  --border2:  #3a3020;
+  --red:      #e05540;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════
+   NOISE TEXTURE OVERLAY
+═══════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ═══════════════════════════════
+   WRAPPER — Instagram post ratio
+   1:1 square scrollable post
+═══════════════════════════════ */
+.post-wrapper {
+  max-width: 640px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ═══════════════════════════════
+   HERO HEADER
+═══════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 32px 60px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Geometric grid background */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+/* Radial glow */
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 10%, rgba(201,169,110,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(201,169,110,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Four corner SVG ornaments */
+.corner-orn {
+  position: absolute;
+  width: 120px; height: 120px;
+  opacity: 0.3;
+}
+.c-tl { top:0; right:0; }
+.c-tr { top:0; left:0; transform:scaleX(-1); }
+.c-bl { bottom:0; right:0; transform:scaleY(-1); }
+.c-br { bottom:0; left:0; transform:scale(-1,-1); }
+
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.9s ease both;
+}
+
+.hero-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(42px, 10vw, 72px);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 0.92;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.9s 0.1s ease both;
+}
+.hero-logo span { color: var(--gold); }
+
+.hero-tagline {
+  font-family: 'Amiri', serif;
+  font-style: italic;
+  font-size: clamp(18px, 4vw, 26px);
+  color: var(--gold2);
+  margin-top: 16px;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.9s 0.2s ease both;
+}
+
+.hero-divider {
+  display: flex; align-items: center; gap: 16px;
+  width: min(320px, 80%);
+  margin: 32px auto;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.9s 0.3s ease both;
+}
+.hero-divider span { flex:1; height:1px; background: linear-gradient(90deg, transparent, var(--gold3), transparent); }
+.hero-divider em { color: var(--gold); font-style: normal; font-size: 20px; }
+
+.hero-desc {
+  font-size: clamp(13px, 2.5vw, 16px);
+  color: var(--muted);
+  line-height: 2;
+  max-width: 440px;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.9s 0.4s ease both;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 10px 24px;
+  border: 1px solid var(--border2);
+  background: rgba(201,169,110,0.06);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.9s 0.5s ease both;
+}
+
+/* ═══════════════════════════════
+   SECTION STYLES
+═══════════════════════════════ */
+.section {
+  padding: 72px 32px;
+  position: relative;
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.section-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 56px;
+  line-height: 1;
+  color: rgba(201,169,110,0.08);
+  letter-spacing: -0.04em;
+  flex-shrink: 0;
+}
+.section-title-block {}
+.section-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold3);
+  margin-bottom: 4px;
+}
+.section-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.2;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+
+/* ═══════════════════════════════
+   SERVICE CARDS
+═══════════════════════════════ */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+.svc-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 28px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, background 0.3s;
+  cursor: default;
+}
+.svc-card:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+}
+
+/* gold left accent (RTL = right) */
+.svc-card::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 3px; height: 100%;
+  background: var(--gold3);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s ease;
+}
+.svc-card:hover::after { transform: scaleY(1); }
+
+/* featured card */
+.svc-card.featured {
+  border-color: var(--gold3);
+  background: linear-gradient(135deg, #100e08 0%, #1a1408 100%);
+}
+.svc-card.featured::after { transform: scaleY(1); background: var(--gold); }
+
+.svc-icon-wrap {
+  width: 48px; height: 48px;
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  background: rgba(201,169,110,0.05);
+}
+.svc-card.featured .svc-icon-wrap {
+  border-color: var(--gold3);
+  background: rgba(201,169,110,0.1);
+}
+
+.svc-body { flex: 1; min-width: 0; }
+.svc-name {
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.svc-card.featured .svc-name { color: var(--gold4); }
+.svc-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.svc-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.svc-feat {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--gold3);
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  background: rgba(201,169,110,0.04);
+}
+.svc-card.featured .svc-feat {
+  border-color: rgba(201,169,110,0.2);
+  color: var(--gold2);
+}
+
+.svc-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.svc-price {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+}
+.svc-card.featured .svc-price { color: var(--gold4); font-size: 30px; }
+.svc-currency {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.svc-from {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+/* popular badge */
+.popular-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+}
+
+/* ═══════════════════════════════
+   PACKAGES / BUNDLES
+═══════════════════════════════ */
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+@media (max-width: 500px) {
+  .packages-grid { grid-template-columns: 1fr; }
+}
+
+.pkg-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 28px 20px;
+  text-align: center;
+  position: relative;
+  transition: border-color 0.3s;
+}
+.pkg-card:hover { border-color: var(--border2); }
+.pkg-card.pro {
+  border-color: var(--gold3);
+  background: linear-gradient(180deg, #130f07 0%, #0f0e0b 100%);
+}
+
+.pkg-tier {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.pkg-card.pro .pkg-tier { color: var(--gold); }
+
+.pkg-price-big {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(28px, 6vw, 40px);
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.pkg-card.pro .pkg-price-big { color: var(--gold4); }
+
+.pkg-price-note {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+
+.pkg-list {
+  list-style: none;
+  text-align: right;
+  margin-bottom: 20px;
+}
+.pkg-list li {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.5;
+}
+.pkg-card.pro .pkg-list li { color: var(--gold2); border-color: rgba(201,169,110,0.15); }
+.pkg-list li .check { color: var(--gold3); font-size: 12px; flex-shrink: 0; }
+.pkg-card.pro .pkg-list li .check { color: var(--gold); }
+.pkg-list li .x { color: #3a3020; font-size: 12px; flex-shrink: 0; }
+
+.pkg-btn {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Cairo', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.pkg-card.pro .pkg-btn {
+  background: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold);
+}
+.pkg-btn:hover { background: var(--gold3); color: var(--bg); border-color: var(--gold3); }
+
+.pkg-badge {
+  position: absolute;
+  top: -1px; left: 50%; transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--bg);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════
+   ADD-ONS
+═══════════════════════════════ */
+.addons-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 480px) { .addons-grid { grid-template-columns: 1fr; } }
+
+.addon-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.3s;
+}
+.addon-item:hover { border-color: var(--border2); }
+.addon-icon { font-size: 20px; flex-shrink: 0; }
+.addon-body { flex: 1; }
+.addon-name { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+.addon-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.addon-price {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gold);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════
+   WHY US — STATS ROW
+═══════════════════════════════ */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+}
+.stat-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 28px 16px;
+  text-align: center;
+}
+.stat-val {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(28px, 6vw, 44px);
+  color: var(--gold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  display: block;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+
+.promise-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.promise-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.promise-icon { font-size: 22px; flex-shrink: 0; }
+.promise-title { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.promise-text { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+/* ═══════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════ */
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  color: rgba(201,169,110,0.12);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 52px;
+  text-align: center;
+  letter-spacing: -0.03em;
+}
+.step-body {}
+.step-title {
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.step-desc { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.step-time {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold3);
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+}
+
+/* ═══════════════════════════════
+   CTA FOOTER
+═══════════════════════════════ */
+.cta-footer {
+  padding: 80px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.cta-footer::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(201,169,110,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cta-big {
+  font-family: 'Amiri', serif;
+  font-size: clamp(32px, 7vw, 52px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  position: relative;
+}
+.cta-big em { font-style: italic; color: var(--gold); }
+.cta-sub {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 400px;
+  margin: 0 auto 36px;
+  position: relative;
+}
+.cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;
+  margin: 0 auto 32px;
+  position: relative;
+}
+.cta-btn-main {
+  padding: 16px 32px;
+  background: var(--gold);
+  color: var(--bg);
+  border: none;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.cta-btn-main:hover { background: var(--gold2); }
+.cta-btn-sec {
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--gold3);
+  border: 1px solid var(--border2);
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.cta-btn-sec:hover { border-color: var(--gold3); color: var(--gold); }
+
+.cta-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  position: relative;
+}
+.cta-socials a { color: var(--muted); text-decoration: none; transition: color 0.3s; }
+.cta-socials a:hover { color: var(--gold); }
+.cta-socials span { color: var(--border2); }
+
+/* ═══════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ═══════════════════════════════
+   ANIMATIONS
+═══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ═══════════════════════════════
+   SECTION DIVIDER
+═══════════════════════════════ */
+.sec-div {
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 32px;
+}
+.sec-div span { flex:1; height:1px; background: linear-gradient(90deg, var(--border), transparent); }
+.sec-div em { color: var(--gold3); font-style: normal; font-size: 14px; opacity: 0.5; }
+
+/* Note box */
+.note-box {
+  background: rgba(201,169,110,0.05);
+  border: 1px solid rgba(201,169,110,0.15);
+  border-right: 3px solid var(--gold3);
+  padding: 16px 18px;
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.note-box strong { color: var(--gold2); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="post-wrapper">
+
+<!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+<div class="hero">
+  <!-- Corner ornaments -->
+  <svg class="corner-orn c-tl" viewBox="0 0 120 120" fill="none">
+    <path d="M0 0L120 0L120 16L16 16L16 120L0 120Z" fill="#c9a96e" opacity="0.2"/>
+    <path d="M16 16L65 16L65 32L32 32L32 65L16 65Z" fill="#c9a96e" opacity="0.08"/>
+    <circle cx="16" cy="16" r="3" fill="#c9a96e" opacity="0.5"/>
+    <polygon points="60,6 63,14 71,14 65,19 67,27 60,22 53,27 55,19 49,14 57,14" fill="#c9a96e" opacity="0.22"/>
+    <line x1="0" y1="0" x2="40" y2="40" stroke="#c9a96e" stroke-width="0.5" opacity="0.2"/>
+  </svg>
+  <svg class="corner-orn c-tr" viewBox="0 0 120 120" fill="none">
+    <path d="M0 0L120 0L120 16L16 16L16 120L0 120Z" fill="#c9a96e" opacity="0.2"/>
+    <circle cx="16" cy="16" r="3" fill="#c9a96e" opacity="0.5"/>
+    <polygon points="60,6 63,14 71,14 65,19 67,27 60,22 53,27 55,19 49,14 57,14" fill="#c9a96e" opacity="0.22"/>
+    <line x1="0" y1="0" x2="40" y2="40" stroke="#c9a96e" stroke-width="0.5" opacity="0.2"/>
+  </svg>
+  <svg class="corner-orn c-bl" viewBox="0 0 120 120" fill="none">
+    <path d="M0 0L120 0L120 16L16 16L16 120L0 120Z" fill="#c9a96e" opacity="0.2"/>
+    <circle cx="16" cy="16" r="3" fill="#c9a96e" opacity="0.5"/>
+    <polygon points="60,6 63,14 71,14 65,19 67,27 60,22 53,27 55,19 49,14 57,14" fill="#c9a96e" opacity="0.22"/>
+  </svg>
+  <svg class="corner-orn c-br" viewBox="0 0 120 120" fill="none">
+    <path d="M0 0L120 0L120 16L16 16L16 120L0 120Z" fill="#c9a96e" opacity="0.2"/>
+    <circle cx="16" cy="16" r="3" fill="#c9a96e" opacity="0.5"/>
+    <polygon points="60,6 63,14 71,14 65,19 67,27 60,22 53,27 55,19 49,14 57,14" fill="#c9a96e" opacity="0.22"/>
+  </svg>
+
+  <div class="hero-eyebrow">خدماتنا وأسعارنا · Services & Pricing</div>
+  <div class="hero-logo">
+    Smart<br/><span>Designs</span>
+  </div>
+  <div class="hero-tagline">نصمم حضورك الرقمي بأسلوب فاخر</div>
+  <div class="hero-divider"><span></span><em>✦</em><span></span></div>
+  <p class="hero-desc">
+    مواقع إلكترونية احترافية تناسب كل مناسبة وكل ميزانية
+    — تصميم فاخر، تسليم سريع، أسعار تناسب السوق المصري
+  </p>
+  <div class="hero-badge">
+    <span>✦</span>
+    <span>٢٠٢٥ · القاهرة، مصر</span>
+    <span>✦</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SECTION 1 — SERVICES
+═══════════════════════════════════ -->
+<div class="sec-div"><span></span><em>✦</em><span></span></div>
+
+<section class="section reveal">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">الخدمات الأساسية</div>
+      <div class="section-title">كل ما <em>نقدمه</em> لك</div>
+    </div>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- 1 -->
+    <div class="svc-card featured reveal">
+      <div class="popular-badge">⭐ الأكثر طلباً</div>
+      <div class="svc-icon-wrap">💍</div>
+      <div class="svc-body">
+        <div class="svc-name">موقع دعوة الزفاف</div>
+        <div class="svc-desc">موقع فاخر بالعربي والإنجليزي، يتضمن جدول اليوم، مكان الحفل، كود الأناقة، وفورم RSVP كامل.</div>
+        <div class="svc-features">
+          <span class="svc-feat">عربي + English</span>
+          <span class="svc-feat">RSVP فورم</span>
+          <span class="svc-feat">خريطة الموقع</span>
+          <span class="svc-feat">متوافق موبايل</span>
+          <span class="svc-feat">GitHub Pages</span>
+        </div>
+        <div class="svc-price-row">
+          <span class="svc-from">من</span>
+          <span class="svc-price">٣٩٩</span>
+          <span class="svc-currency">جنيه</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="svc-card reveal reveal-delay-1">
+      <div class="svc-icon-wrap">💼</div>
+      <div class="svc-body">
+        <div class="svc-name">موقع بورتفوليو شخصي</div>
+        <div class="svc-desc">صفحة شخصية احترافية تعرض أعمالك ومهاراتك وطريقة التواصل معك — مثالي للفريلانسرز والخريجين.</div>
+        <div class="svc-features">
+          <span class="svc-feat">صفحة أعمال</span>
+          <span class="svc-feat">سيرة ذاتية</span>
+          <span class="svc-feat">فورم تواصل</span>
+          <span class="svc-feat">روابط سوشيال</span>
+        </div>
+        <div class="svc-price-row">
+          <span class="svc-from">من</span>
+          <span class="svc-price">٢٩٩</span>
+          <span class="svc-currency">جنيه</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="svc-card reveal reveal-delay-2">
+      <div class="svc-icon-wrap">🎉</div>
+      <div class="svc-body">
+        <div class="svc-name">موقع مناسبة / حفلة</div>
+        <div class="svc-desc">عيد ميلاد، خطوبة، تخرج، حفلة — موقع جميل بتفاصيل المناسبة وبرنامج اليوم وفورم الحضور.</div>
+        <div class="svc-features">
+          <span class="svc-feat">تصميم مخصص</span>
+          <span class="svc-feat">برنامج المناسبة</span>
+          <span class="svc-feat">countdown timer</span>
+          <span class="svc-feat">RSVP</span>
+        </div>
+        <div class="svc-price-row">
+          <span class="svc-from">من</span>
+          <span class="svc-price">٢٤٩</span>
+          <span class="svc-currency">جنيه</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="svc-card reveal">
+      <div class="svc-icon-wrap">🏪</div>
+      <div class="svc-body">
+        <div class="svc-name">موقع بيزنس / شركة</div>
+        <div class="svc-desc">صفحة هبوط احترافية لشركتك أو مشروعك — تعرض خدماتك، تواصل العملاء، وتبني ثقة العلامة التجارية.</div>
+        <div class="svc-features">
+          <span class="svc-feat">صفحة الخدمات</span>
+          <span class="svc-feat">فورم عملاء</span>
+          <span class="svc-feat">Google Maps</span>
+          <span class="svc-feat">واتساب مباشر</span>
+        </div>
+        <div class="svc-price-row">
+          <span class="svc-from">من</span>
+          <span class="svc-price">٤٩٩</span>
+          <span class="svc-currency">جنيه</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="svc-card reveal reveal-delay-1">
+      <div class="svc-icon-wrap">📋</div>
+      <div class="svc-body">
+        <div class="svc-name">CV / سيرة ذاتية تفاعلية</div>
+        <div class="svc-desc">سيرة ذاتية على شكل موقع إلكتروني بدل PDF — أكثر احترافاً وأسهل في المشاركة مع أصحاب العمل.</div>
+        <div class="svc-features">
+          <span class="svc-feat">تصميم مميز</span>
+          <span class="svc-feat">PDF download</span>
+          <span class="svc-feat">Timeline الخبرات</span>
+          <span class="svc-feat">رابط مخصص</span>
+        </div>
+        <div class="svc-price-row">
+          <span class="svc-from">من</span>
+          <span class="svc-price">١٩٩</span>
+          <span class="svc-currency">جنيه</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="svc-card reveal reveal-delay-2">
+      <div class="svc-icon-wrap">🍽️</div>
+      <div class="svc-body">
+        <div class="svc-name">موقع مطعم / كافيه</div>
+        <div class="svc-desc">موقع أنيق للمطعم أو الكافيه يعرض المنيو، أوقات العمل، الموقع، وزر حجز طاولة مباشر.</div>
+        <div class="svc-features">
+          <span class="svc-feat">منيو رقمي</span>
+          <span class="svc-feat">أوقات العمل</span>
+          <span class="svc-feat">حجز طاولة</span>
+          <span class="svc-feat">انستغرام feed</span>
+        </div>
+        <div class="svc-price-row">
+          <span class="svc-from">من</span>
+          <span class="svc-price">٥٩٩</span>
+          <span class="svc-currency">جنيه</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="svc-card reveal">
+      <div class="svc-icon-wrap">🏋️</div>
+      <div class="svc-body">
+        <div class="svc-name">موقع كوتش / مدرب</div>
+        <div class="svc-desc">صفحة احترافية للكوتش أو المدرب الشخصي — الخدمات، الباقات، التيستيمونيالز، وحجز الجلسات.</div>
+        <div class="svc-features">
+          <span class="svc-feat">عرض الباقات</span>
+          <span class="svc-feat">تيستيمونيالز</span>
+          <span class="svc-feat">حجز جلسة</span>
+          <span class="svc-feat">واتساب CTA</span>
+        </div>
+        <div class="svc-price-row">
+          <span class="svc-from">من</span>
+          <span class="svc-price">٣٤٩</span>
+          <span class="svc-currency">جنيه</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="svc-card reveal reveal-delay-1">
+      <div class="svc-icon-wrap">📸</div>
+      <div class="svc-body">
+        <div class="svc-name">موقع مصور / فوتوغرافر</div>
+        <div class="svc-desc">معرض صور فاخر يعرض أعمالك بأسلوب مميز — مثالي للمصورين، المصممين، والفنانين.</div>
+        <div class="svc-features">
+          <span class="svc-feat">gallery فاخر</span>
+          <span class="svc-feat">lightbox</span>
+          <span class="svc-feat">باقات التصوير</span>
+          <span class="svc-feat">حجز جلسة</span>
+        </div>
+        <div class="svc-price-row">
+          <span class="svc-from">من</span>
+          <span class="svc-price">٣٤٩</span>
+          <span class="svc-currency">جنيه</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="svc-card reveal reveal-delay-2">
+      <div class="svc-icon-wrap">📊</div>
+      <div class="svc-body">
+        <div class="svc-name">صفحة Linktree مخصصة</div>
+        <div class="svc-desc">بديل Linktree بتصميم فاخر يعكس هويتك — جمع كل روابطك في صفحة واحدة بدل القوالب المجانية العادية.</div>
+        <div class="svc-features">
+          <span class="svc-feat">تصميم مخصص</span>
+          <span class="svc-feat">روابط غير محدودة</span>
+          <span class="svc-feat">analytics</span>
+          <span class="svc-feat">بدون watermark</span>
+        </div>
+        <div class="svc-price-row">
+          <span class="svc-from">من</span>
+          <span class="svc-price">١٤٩</span>
+          <span class="svc-currency">جنيه</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /services-grid -->
+</section>
+
+<!-- ═══════════════════════════════════
+     SECTION 2 — PACKAGES
+═══════════════════════════════════ -->
+<div class="sec-div"><span></span><em>✦</em><span></span></div>
+
+<section class="section reveal">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">الباقات الشهرية</div>
+      <div class="section-title">اختار <em>باقتك</em></div>
+    </div>
+  </div>
+
+  <div class="packages-grid">
+
+    <!-- Starter -->
+    <div class="pkg-card reveal">
+      <div class="pkg-tier">Starter</div>
+      <div class="pkg-price-big">٣٩٩<span style="font-size:16px;color:var(--muted);font-weight:400;"> ج</span></div>
+      <div class="pkg-price-note">موقع واحد</div>
+      <ul class="pkg-list">
+        <li><span class="check">✓</span> تصميم بالعربي</li>
+        <li><span class="check">✓</span> متوافق موبايل</li>
+        <li><span class="check">✓</span> نشر GitHub Pages</li>
+        <li><span class="check">✓</span> تعديل واحد مجاني</li>
+        <li><span class="x">✗</span> <span style="color:var(--muted);">دومين مخصص</span></li>
+        <li><span class="x">✗</span> <span style="color:var(--muted);">دعم أولوية</span></li>
+      </ul>
+    </div>
+
+    <!-- Pro -->
+    <div class="pkg-card pro reveal reveal-delay-1">
+      <div class="pkg-badge">الأفضل قيمة</div>
+      <div class="pkg-tier">Pro</div>
+      <div class="pkg-price-big">٦٩٩<span style="font-size:16px;color:var(--gold3);font-weight:400;"> ج</span></div>
+      <div class="pkg-price-note">كل شيء في Starter +</div>
+      <ul class="pkg-list">
+        <li><span class="check">✓</span> عربي + إنجليزي</li>
+        <li><span class="check">✓</span> RSVP / فورم كامل</li>
+        <li><span class="check">✓</span> ٣ تعديلات مجانية</li>
+        <li><span class="check">✓</span> دومين مخصص*</li>
+        <li><span class="check">✓</span> دعم واتساب ٧ أيام</li>
+        <li><span class="check">✓</span> انيميشن متقدم</li>
+      </ul>
+    </div>
+
+    <!-- Premium -->
+    <div class="pkg-card reveal reveal-delay-2">
+      <div class="pkg-tier">Premium</div>
+      <div class="pkg-price-big">١٢٩٩<span style="font-size:14px;color:var(--muted);font-weight:400;"> ج</span></div>
+      <div class="pkg-price-note">مشروع كامل</div>
+      <ul class="pkg-list">
+        <li><span class="check">✓</span> كل شيء في Pro</li>
+        <li><span class="check">✓</span> تعديلات غير محدودة</li>
+        <li><span class="check">✓</span> صفحات متعددة</li>
+        <li><span class="check">✓</span> هوية بصرية بسيطة</li>
+        <li><span class="check">✓</span> أولوية في التسليم</li>
+        <li><span class="check">✓</span> دعم شهر كامل</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="note-box reveal">
+    <strong>* ملاحظة:</strong> تكلفة الدومين المخصص (مثل yourname.com) تُدفع مرة واحدة سنوياً لمزود الدومين وتبدأ من ~$10 — وهي منفصلة عن سعر التصميم.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SECTION 3 — ADD-ONS
+═══════════════════════════════════ -->
+<div class="sec-div"><span></span><em>✦</em><span></span></div>
+
+<section class="section reveal">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">إضافات اختيارية</div>
+      <div class="section-title">خصّص <em>موقعك</em> أكتر</div>
+    </div>
+  </div>
+
+  <div class="addons-grid">
+    <div class="addon-item reveal">
+      <div class="addon-icon">🌐</div>
+      <div class="addon-body">
+        <div class="addon-name">ترجمة إضافية</div>
+        <div class="addon-desc">إضافة لغة ثالثة للموقع (فرنسي، إيطالي، إلخ)</div>
+      </div>
+      <div class="addon-price">+١٠٠ج</div>
+    </div>
+    <div class="addon-item reveal reveal-delay-1">
+      <div class="addon-icon">⏱️</div>
+      <div class="addon-body">
+        <div class="addon-name">Countdown Timer</div>
+        <div class="addon-desc">عداد تنازلي للمناسبة يظهر للزوار</div>
+      </div>
+      <div class="addon-price">+٥٠ج</div>
+    </div>
+    <div class="addon-item reveal">
+      <div class="addon-icon">🎵</div>
+      <div class="addon-body">
+        <div class="addon-name">موسيقى خلفية</div>
+        <div class="addon-desc">موسيقى تشغيل تلقائي عند فتح الموقع</div>
+      </div>
+      <div class="addon-price">+٧٥ج</div>
+    </div>
+    <div class="addon-item reveal reveal-delay-1">
+      <div class="addon-icon">📸</div>
+      <div class="addon-body">
+        <div class="addon-name">معرض صور Gallery</div>
+        <div class="addon-desc">قسم صور تفاعلي مع lightbox</div>
+      </div>
+      <div class="addon-price">+١٠٠ج</div>
+    </div>
+    <div class="addon-item reveal">
+      <div class="addon-icon">💬</div>
+      <div class="addon-body">
+        <div class="addon-name">واتساب Float Button</div>
+        <div class="addon-desc">زر واتساب عائم في كل صفحات الموقع</div>
+      </div>
+      <div class="addon-price">+٣٠ج</div>
+    </div>
+    <div class="addon-item reveal reveal-delay-1">
+      <div class="addon-icon">📍</div>
+      <div class="addon-body">
+        <div class="addon-name">خريطة Google Maps</div>
+        <div class="addon-desc">خريطة تفاعلية مدمجة في الموقع</div>
+      </div>
+      <div class="addon-price">+٥٠ج</div>
+    </div>
+    <div class="addon-item reveal">
+      <div class="addon-icon">🔒</div>
+      <div class="addon-body">
+        <div class="addon-name">حماية بكلمة مرور</div>
+        <div class="addon-desc">الموقع لا يفتح إلا بكود خاص للمدعوين</div>
+      </div>
+      <div class="addon-price">+٧٥ج</div>
+    </div>
+    <div class="addon-item reveal reveal-delay-1">
+      <div class="addon-icon">⚡</div>
+      <div class="addon-body">
+        <div class="addon-name">تسليم Express</div>
+        <div class="addon-desc">تسليم خلال ١٢ ساعة بدل ٢٤ ساعة</div>
+      </div>
+      <div class="addon-price">+١٥٠ج</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SECTION 4 — STATS / WHY US
+═══════════════════════════════════ -->
+<div class="sec-div"><span></span><em>✦</em><span></span></div>
+
+<section class="section reveal">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">ليه تختارنا؟</div>
+      <div class="section-title">نتائج <em>حقيقية</em></div>
+    </div>
+  </div>
+
+  <div class="stats-row reveal">
+    <div class="stat-box">
+      <span class="stat-val">٢٤h</span>
+      <div class="stat-label">متوسط وقت<br/>التسليم</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-val">١٠٠%</span>
+      <div class="stat-label">متوافق مع<br/>الموبايل</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-val">∞</span>
+      <div class="stat-label">إمكانيات<br/>التخصيص</div>
+    </div>
+  </div>
+
+  <div class="promise-row reveal" style="margin-top:2px;">
+    <div class="promise-item">
+      <div class="promise-icon">🚀</div>
+      <div>
+        <div class="promise-title">تسليم سريع</div>
+        <div class="promise-text">موقعك جاهز ومنشور على الإنترنت خلال ٢٤ ساعة من تأكيد الطلب.</div>
+      </div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">💎</div>
+      <div>
+        <div class="promise-title">تصميم فاخر</div>
+        <div class="promise-text">كل موقع مصمم من الصفر بهوية بصرية مخصصة — مش قوالب جاهزة.</div>
+      </div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">💰</div>
+      <div>
+        <div class="promise-title">أسعار مناسبة</div>
+        <div class="promise-text">جودة عالمية بأسعار تناسب السوق المصري — بدون رسوم خفية.</div>
+      </div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">🔧</div>
+      <div>
+        <div class="promise-title">دعم مستمر</div>
+        <div class="promise-text">تعديلات مجانية بعد التسليم وردود سريعة على الواتساب.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SECTION 5 — HOW IT WORKS
+═══════════════════════════════════ -->
+<div class="sec-div"><span></span><em>✦</em><span></span></div>
+
+<section class="section reveal">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">العملية</div>
+      <div class="section-title">إزاي <em>بنشتغل</em>؟</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">١</div>
+      <div class="step-body">
+        <div class="step-title">تواصل معنا وحدد احتياجك</div>
+        <div class="step-desc">ابعتلنا على الواتساب — قولنا إيه نوع الموقع اللي محتاجه، المناسبة، والتفاصيل اللي عندك.</div>
+        <div class="step-time">⚡ دقائق</div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">٢</div>
+      <div class="step-body">
+        <div class="step-title">اتفاق على التفاصيل والسعر</div>
+        <div class="step-desc">بنتفق على التفاصيل الكاملة — الألوان، النصوص، الأقسام المطلوبة، والإضافات — وبتدفع مقدم بسيط لتأكيد الطلب.</div>
+        <div class="step-time">⚡ نفس اليوم</div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">٣</div>
+      <div class="step-body">
+        <div class="step-title">التصميم والتطوير</div>
+        <div class="step-desc">بنصمم موقعك من الصفر بأسلوب فاخر مع كل التفاصيل اللي اتفقنا عليها — ده بياخد من ٨ لـ٢٤ ساعة.</div>
+        <div class="step-time">⚡ ٨–٢٤ ساعة</div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">٤</div>
+      <div class="step-body">
+        <div class="step-title">مراجعة وتعديلات</div>
+        <div class="step-desc">بنبعتلك الموقع للمراجعة — لو عايز تعديلات بنعملها في نفس اليوم حسب الباقة اللي اخترتها.</div>
+        <div class="step-time">⚡ ٢٤ ساعة</div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">٥</div>
+      <div class="step-body">
+        <div class="step-title">النشر والتسليم 🎉</div>
+        <div class="step-desc">موقعك بيتنشر على الإنترنت وبتاخد الرابط — جاهز تشاركه مع كل الناس فوراً.</div>
+        <div class="step-time">⚡ فوري بعد الموافقة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     CTA FOOTER
+═══════════════════════════════════ -->
+<div class="sec-div"><span></span><em>✦</em><span></span></div>
+
+<div class="cta-footer reveal">
+  <div class="cta-big">
+    جاهز تبدأ<br/>
+    <em>مشروعك الآن؟</em>
+  </div>
+  <p class="cta-sub">
+    تواصل معنا اليوم وموقعك جاهز قبل بكره
+    — بدون تعقيد، بدون رسوم خفية، فقط تصميم يستاهل.
+  </p>
+  <div class="cta-buttons">
+    <a href="https://wa.me/201005658748" target="_blank" style="text-decoration:none;">
+      <button class="cta-btn-main">💬 تواصل معنا على واتساب</button>
+    </a>
+  </div>
+  <div class="cta-socials">
+    <span style="color:var(--muted); font-size:12px; letter-spacing:0.1em;">📞 01005658748</span>
+  </div>
+</div>
+
+</div><!-- /post-wrapper -->
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/201005658748" target="_blank" style="
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  width: 58px;
+  height: 58px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.35);
+  text-decoration: none;
+  z-index: 9999;
+  transition: transform 0.2s, box-shadow 0.2s;
+" onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 6px 32px rgba(37,211,102,0.5)'" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 24px rgba(37,211,102,0.35)'">
+  💬
+</a>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
